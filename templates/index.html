@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MammoAI PACS</title>
+
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+
+<div class="fb-box">
+
+<h1 class="title">MammoAI</h1>
+
+<input id="user" placeholder="Username">
+<input id="email" placeholder="Email">
+
+<!-- PASSWORD FIELD WITH SHOW/HIDE ICON -->
+<div style="position:relative; width:100%; margin-top:6px;">
+
+<input id="pass" type="password" placeholder="Password"
+style="width:100%; padding:12px; padding-right:40px; border:1px solid #ddd; border-radius:6px;">
+
+<span onclick="togglePassword()"
+style="
+position:absolute;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+font-size:18px;
+user-select:none;
+">
+👁️
+</span>
+
+</div>
+
+<button onclick="login()" style="margin-top:10px;">Login</button>
+<button onclick="register()">Register</button>
+
+<p id="msg"></p>
+
+</div>
+
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+<div class="topbar">
+
+<button onclick="uploadImage()">Upload</button>
+<button onclick="saveAnnotation()">Save</button>
+
+<button onclick="undo()">Undo</button>
+<button onclick="redo()">Redo</button>
+
+</div>
+
+<h3 id="filenameText"></h3>
+
+<div class="workspace">
+
+<div class="left">
+<button onclick="tool='draw'">Draw</button>
+<button onclick="tool='erase'">Erase</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<div class="right">
+<h3>Coordinates</h3>
+<div id="coords"></div>
+</div>
+
+</div>
+
+<input type="file" id="file">
+
+</div>
+
+<script src="/static/script.js"></script>
+
+<!-- PASSWORD TOGGLE SCRIPT -->
+<script>
+function togglePassword(){
+let pass = document.getElementById("pass");
+
+if(pass.type === "password"){
+pass.type = "text";
+}
+else{
+pass.type = "password";
+}
+}
+</script>
+
+</body>
+</html>
